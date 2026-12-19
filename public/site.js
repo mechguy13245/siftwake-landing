@@ -1,3 +1,15 @@
+// A cross-site fragment can arrive before fonts and layout are ready.
+// Restore a missed initial jump without moving a reader on back/forward navigation.
+window.addEventListener('pageshow', async (event) => {
+  const target = document.querySelector('section:target')
+  if (!target || event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward')
+    return
+  await document.fonts.ready
+  requestAnimationFrame(() => {
+    if (window.scrollY === 0 && target.matches(':target')) target.scrollIntoView({ behavior: 'instant' })
+  })
+})
+
 const menu = document.querySelector('.toggle')
 const nav = document.querySelector('#navigation')
 function setOpen(open) {

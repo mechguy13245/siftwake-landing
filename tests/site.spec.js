@@ -101,3 +101,20 @@ test('public studio links and the shared mark resolve without private data', asy
   await page.getByRole('link', { name: 'Back to top', exact: true }).first().click()
   await expect(page).toHaveURL(/#top$/)
 })
+
+test('the studio link opens the sample itself on first mobile load', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.route('https://studio.test/', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<a href="https://siftwake.test/#brief">Explore the sample brief</a>',
+    }),
+  )
+  await page.goto('https://studio.test/')
+  await page.getByRole('link', { name: 'Explore the sample brief' }).click()
+  await page.waitForURL('https://siftwake.test/#brief')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(page.getByRole('heading', { name: 'Follow a finding.' })).toBeInViewport()
+  await expect(page.locator('#brief')).toBeInViewport({ ratio: 0.5 })
+})

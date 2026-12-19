@@ -28,8 +28,11 @@
   color: var(--sw-ink);
   background: var(--sw-paper);
   font-synthesis: none;
-  scroll-behavior: smooth;
+
   -webkit-font-smoothing: antialiased;
+}
+:root:focus-within {
+  scroll-behavior: smooth;
 }
 body,
 h1,
@@ -914,7 +917,7 @@ footer svg {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root:focus-within {
     scroll-behavior: auto;
   }
   *,
