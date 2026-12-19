@@ -128,7 +128,8 @@ footer a {
 }
 nav {
   margin-left: auto;
-  gap: 36px;
+  gap: clamp(16px, 2.4vw, 30px);
+  white-space: nowrap;
 }
 nav a,
 footer a {
@@ -560,6 +561,98 @@ details p {
   color: #55556b;
   margin-top: 10px;
   max-width: 500px;
+}
+.pricing {
+  padding-block: 76px;
+  border-top: 1px solid var(--sw-line);
+}
+.pricing-notice {
+  padding: 18px 22px;
+  background: var(--sw-mist);
+  border: 1px solid var(--sw-line);
+  border-radius: 12px;
+  font-size: 15px;
+  margin: 28px 0;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 2.5vw, 34px);
+  background: white;
+  border: 1px solid var(--sw-line);
+  border-radius: 16px;
+}
+.price-card h3 {
+  font: 650 28px/1.2 var(--sw-display);
+  letter-spacing: -.035em;
+}
+.price-label {
+  font: 500 10px/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--sw-muted);
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.price strong {
+  font: 700 clamp(40px, 4vw, 52px)/1.1 var(--sw-display);
+  letter-spacing: -.05em;
+}
+.price span {
+  font-size: 14px;
+  color: var(--sw-muted);
+}
+.price-audience {
+  flex: 1;
+  color: var(--sw-muted);
+}
+.price-status {
+  border-top: 1px solid var(--sw-line);
+  padding-top: 18px;
+  font-size: 12px;
+  color: var(--sw-deep);
+}
+.pricing-workflow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 32px;
+}
+.pricing-workflow h3 {
+  font-size: 20px;
+}
+.pricing-workflow p {
+  margin-top: 10px;
+  color: var(--sw-muted);
+}
+.pricing-workflow a {
+  margin-top: 12px;
+}
+.pricing-workflow ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .pricing-grid,
+  .pricing-workflow {
+    grid-template-columns: 1fr;
+  }
+  .pricing-workflow {
+    gap: 24px;
+  }
 }
 .faq {
   border-top: 1px solid var(--sw-line);

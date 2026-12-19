@@ -49,6 +49,20 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     await nav.getByText('Sample brief').click()
     await expect(page).toHaveURL(/#brief$/)
     if (width < 761) await expect(nav).not.toBeVisible()
+    if (width < 761) await page.getByRole('button', { name: 'Open navigation' }).click()
+    await nav.getByRole('link', { name: 'Pricing' }).click()
+    await expect(page).toHaveURL(/#pricing$/)
+    await expect(page.getByRole('heading', { name: 'A plan for your next chapter.' })).toBeInViewport()
+    for (const [name, price] of [['Starter', '$99'], ['Business', '$499'], ['Enterprise', '$999']]) {
+      const card = page.getByRole('article', { name: name + ' plan' })
+      await expect(card).toContainText(price)
+      await expect(card).toContainText('USD / month')
+      await expect(card).toContainText('Checkout unavailable')
+    }
+    await expect(page.getByRole('link', { name: 'View plans in the app' })).toHaveAttribute(
+      'href', 'https://siftwake-app.vercel.app/pricing',
+    )
+    await fits()
     for (const [button, copy, quote] of [
       ['Creative control', 'unrelated work', 'single clip'],
       ['Export & delivery', 'where the export fails', 'paid upgrade'],
@@ -243,6 +257,7 @@ test.describe('progressive enhancement', () => {
     await page.setViewportSize({ width: 375, height: 800 })
     await expect(page.locator('article.finding:visible')).toHaveCount(3)
     await expect(page.locator('blockquote:visible')).toHaveCount(6)
+    await expect(page.locator('#pricing .price-card:visible')).toHaveCount(3)
     await page.getByRole('link', { name: /Creative control/ }).click()
     await expect(page.locator('#creative-control h3')).toBeInViewport()
     await page.getByRole('link', { name: 'See how we checked correction costs' }).click()

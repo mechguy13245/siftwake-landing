@@ -4,6 +4,8 @@
 
 The site presents Siftwake and a fictional, interactive video editing study. It contains no private workspace data, account secrets, live analytics or calls to research providers. All six quoted examples come from the fictional fixtures in the app. Only the private studio requires an access key.
 
+The `#pricing` section shows the planned USD monthly subscriptions: Starter $99, Business $499 and Enterprise $999. Keep these aligned with `components/Pricing.tsx` in the app repository. Checkout is unavailable; plan-specific allowances are not yet offered and hosted access remains invite only. The pricing link opens the app's public `/pricing` page without requiring a key.
+
 ## Development
 
 Serve the contents of `public/` as a static site. The production deployment uses Vercel. It requires no build step or environment variables.
