@@ -81,3 +81,23 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     }
   })
 }
+
+test('public studio links and the shared mark resolve without private data', async ({ page }) => {
+  await expect(page).toHaveTitle(/Siftwake/)
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href', '/brand/favicon.svg')
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://siftwake.vercel.app/share.png',
+  )
+  await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(2)
+  await expect(page.locator('form, input, iframe')).toHaveCount(0)
+  const posts = []
+  page.on('request', (req) => posts.push(req.url()))
+  await page.getByRole('link', { name: 'Try a sample brief' }).click()
+  await expect(page).toHaveURL(/#brief$/)
+  await page.getByRole('button', { name: /Creative control/ }).click()
+  await page.getByRole('button', { name: /Export & delivery/ }).click()
+  expect(posts).toEqual([])
+  await page.getByRole('link', { name: 'Back to top', exact: true }).first().click()
+  await expect(page).toHaveURL(/#top$/)
+})
