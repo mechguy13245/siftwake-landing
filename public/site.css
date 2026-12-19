@@ -500,6 +500,11 @@ h4 {
   font-size: 14px;
   font-weight: 625;
 }
+.account h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
 h4 span {
   font-weight: 470;
   color: var(--sw-muted);
@@ -966,9 +971,20 @@ footer svg {
 }
 .split {
   margin-top: 12px;
+  text-wrap: balance;
   color: var(--sw-deep);
   font-size: 14px;
   font-weight: 540;
+}
+.breakdown {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #52536c;
+}
+.breakdown strong {
+  display: inline-block;
+  color: var(--sw-ink);
+  font-weight: 625;
 }
 .fine a,
 .intro a,
@@ -984,7 +1000,8 @@ footer svg {
 }
 .fine a {
   display: inline-block;
-  margin-left: 4px;
+  margin: 0 4px;
+  padding-block: 4px;
 }
 .outro p {
   margin-top: 16px;

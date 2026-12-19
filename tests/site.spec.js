@@ -51,7 +51,7 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     if (width < 761) await expect(nav).not.toBeVisible()
     for (const [button, copy, quote] of [
       ['Creative control', 'unrelated work', 'single clip'],
-      ['Export & delivery', 'delivery requirements', 'paid upgrade'],
+      ['Export & delivery', 'where the export fails', 'paid upgrade'],
       ['Correction costs', 'before a correction', 'narration'],
     ]) {
       const theme = page.getByRole('link', { name: new RegExp(button) })
@@ -103,7 +103,11 @@ test('public studio links and the shared mark resolve without private data', asy
     'content',
     'https://siftwake.vercel.app/share.png',
   )
-  await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(4)
+  await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(5)
+  await expect(page.getByRole('link', { name: 'Read the sample records on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/mechguy13245/siftwake-app/blob/main/lib/server/example.ts',
+  )
   await expect(page.locator('form, input, iframe')).toHaveCount(0)
   const posts = []
   page.on('request', (req) => posts.push(req.url()))
@@ -114,6 +118,38 @@ test('public studio links and the shared mark resolve without private data', asy
   expect(posts).toEqual([])
   await page.getByRole('link', { name: 'Back to top', exact: true }).first().click()
   await expect(page).toHaveURL(/#top$/)
+})
+
+test('the fictional excerpts name their sources and keep observations separate from complaints', async ({
+  page,
+}) => {
+  await expect(page.locator('#brief')).toContainText('The quotes here are read-only.')
+  const costs = page.locator('#correction-costs')
+  await expect(costs.locator('.split')).toHaveText(
+    '13 of 37 records · 11 accounts · 1 VidLash observation · 1 Captions release note',
+  )
+  await expect(costs.locator('.breakdown').first()).toContainText(
+    '7 complaints (4 VidLash, 2 invideo, 1 Captions), 2 neutral accounts and 2 positive experiences',
+  )
+  await expect(costs.locator('.breakdown').last()).toContainText(
+    'separate VidLash observation, 7 of 19 creators',
+  )
+  await expect(costs.locator('.experiment')).toContainText('Charge the same amount in both versions.')
+  await expect(costs.locator('.experiment')).toContainText('within 24 hours')
+  for (const [id, problem, positive] of [
+    ['correction-costs', 'VidLash · Interview', 'invideo · App review'],
+    ['creative-control', 'OpusClip · Social post', 'OpusClip · App review'],
+    ['export-delivery', 'VEED · App review', 'VEED · Social post'],
+  ]) {
+    await page.locator(`.themes a[href="#${id}"]`).click()
+    await expect(page.locator('.finding:visible .account h4')).toHaveText([
+      'Reported problem ' + problem,
+      'Positive experience ' + positive,
+    ])
+  }
+  const delivery = page.locator('#export-delivery')
+  await expect(delivery.locator('.breakdown')).toContainText('3 describe failed or stalled exports')
+  await expect(delivery.locator('.experiment')).toContainText('unverified. Reproduce a failed export')
 })
 
 test('the studio link opens the sample itself on first mobile load', async ({ page }) => {
@@ -162,6 +198,8 @@ test('public metadata, canonical sitemap and machine-readable names agree', asyn
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url)
     await expect(page.locator('h1')).toHaveCount(1)
     const info = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+    const description = i ? info.description : info['@graph'][1].description
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description)
     if (i) {
       expect(info.mainEntityOfPage).toEqual(url)
       await expect(page.locator('h1')).toHaveText(info.headline)
@@ -181,7 +219,12 @@ for (const width of [320, 390, 768, 1280]) {
     const counts = (await page.locator('.ledger dd').allTextContents()).map(Number)
     expect(counts).toEqual([7, 2, 2, 1, 1])
     expect(counts.reduce((a, b) => a + b, 0)).toBe(13)
+    await expect(page.locator('#worked-example')).toContainText(
+      '7 complaints (4 VidLash, 2 invideo, 1 Captions)',
+    )
+    await expect(page.locator('#worked-example')).toContainText('7 of 13 records')
     await expect(page.locator('#worked-example')).toContainText('7 of 19 creators')
+    await expect(page.locator('#test-plan')).toContainText('Charge the same amount in both versions.')
     if (width === 390 || width === 1280) {
       await page.getByText('Back to top ↑').click()
       if (process.env.CAPTURE_BRAND) await page.screenshot({ path: info.outputPath('guide.png') })

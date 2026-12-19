@@ -6,7 +6,7 @@
     <title>Competitor App Review Analysis for Product Teams | Siftwake</title>
     <meta
       name="description"
-      content="Siftwake helps app teams compare competitor reviews with their own feedback, inspect conflicting evidence and choose one product test. Try a fictional brief."
+      content="Compare competitor app reviews with your own feedback. Explore a fictional brief, check the evidence behind each finding and choose what to test next."
     />
     <meta name="theme-color" content="#fafafe" />
     <meta property="og:type" content="website" />
@@ -48,7 +48,7 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "url": "https://siftwake.vercel.app/",
-            "description": "Siftwake helps app teams compare competitor reviews with their own feedback, inspect conflicting evidence and choose one product test. Try a fictional brief."
+            "description": "Compare competitor app reviews with your own feedback. Explore a fictional brief, check the evidence behind each finding and choose what to test next."
           }
         ]
       }
@@ -70,9 +70,6 @@
       </symbol>
       <symbol id="quote" viewBox="0 0 24 24">
         <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1ZM7 9h10M7 13h6" />
-      </symbol>
-      <symbol id="scale" viewBox="0 0 24 24">
-        <path d="M12 3v17m-5 0h10M3 7l18-2M5 7l-3 7q3 4 6 0L5 7Zm14-2-3 7q3 4 6 0l-3-7Z" />
       </symbol>
     </svg>
     <a href="#main" class="skip">Skip to content</a>
@@ -109,8 +106,8 @@
           </p>
           <h1 id="headline">Know what to<br /><span>build next.</span></h1>
           <p class="lede">
-            Compare competitor app reviews with your own feedback. See where people get stuck, read both sides
-            and pick one thing to test.
+            Compare competitor app reviews with your own feedback. See where people get stuck, what works well
+            and what to test next.
           </p>
           <div class="actions">
             <a class="button primary" href="#brief"
@@ -150,8 +147,8 @@
               <h2>Follow a finding.</h2>
             </div>
             <p>
-              Explore a fictional video editing study. Pick a theme to see what people struggled with and who
-              had a different experience.
+              Choose a theme in this fictional video editing study. The quotes here are read-only. In the
+              studio, open the VidLash sample to inspect each record.
             </p>
           </div>
           <div class="workspace">
@@ -177,20 +174,30 @@
               <div class="findings" aria-live="polite">
                 <article id="correction-costs" class="finding" aria-labelledby="correction-costs-title">
                   <h3 id="correction-costs-title">Show the cost before a correction</h3>
-                  <p class="split">7 reports of friction · 2 positive · 4 other records</p>
+                  <p class="split">
+                    13 of 37 records · 11 accounts · 1 VidLash observation · 1 Captions release note
+                  </p>
+                  <p class="breakdown">
+                    The 11 accounts include <strong>7 complaints</strong> (4 VidLash, 2 invideo, 1 Captions),
+                    2 neutral accounts and 2 positive experiences.
+                  </p>
+                  <p class="breakdown">
+                    In a separate VidLash observation, <strong>7 of 19 creators</strong> stopped a revision
+                    after seeing the cost. We don’t know why they stopped.
+                  </p>
                   <div class="account">
                     <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Evidence <span>· Interview</span></h4>
+                      <h4>Reported problem <span>VidLash · Interview</span></h4>
                       <blockquote>
                         “I want to fix the narration but I am afraid I will spend all my credits on retries.”
                       </blockquote>
                     </div>
                   </div>
                   <div class="account">
-                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Counterpoint <span>· App review</span></h4>
+                      <h4>Positive experience <span>invideo · App review</span></h4>
                       <blockquote>
                         “A clear credit balance made it easy to plan my next generation.”
                       </blockquote>
@@ -201,29 +208,34 @@
                     <div>
                       <h4>Suggested test</h4>
                       <p>
-                        In this fictional study, 7 of 19 creators stopped a revision after seeing the cost.
-                        Keep the price the same and preview the charge and balance before editing. Compare the
-                        share of starters who finish within 24 hours.
+                        Show one group exactly how many credits the edit will cost and how many will remain.
+                        Keep the current screen for the other group. Charge the same amount in both versions.
+                        Compare the share of creators who finish their first revision within 24 hours of
+                        starting it.
                       </p>
                     </div>
                   </div>
                 </article>
                 <article id="creative-control" class="finding" aria-labelledby="creative-control-title">
                   <h3 id="creative-control-title">Keep unrelated work intact during edits</h3>
-                  <p class="split">5 reports of friction · 3 positive</p>
+                  <p class="split">8 of 37 records · 5 complaints · 3 positive experiences</p>
+                  <p class="breakdown">
+                    Creators struggled to change one scene or undo an edit in VidLash (2), Captions (2) and
+                    OpusClip (1).
+                  </p>
                   <div class="account">
                     <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Evidence <span>· Social post</span></h4>
+                      <h4>Reported problem <span>OpusClip · Social post</span></h4>
                       <blockquote>
                         “I only wanted to trim a single clip but it changed my whole story.”
                       </blockquote>
                     </div>
                   </div>
                   <div class="account">
-                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Counterpoint <span>· App review</span></h4>
+                      <h4>Positive experience <span>OpusClip · App review</span></h4>
                       <blockquote>
                         “It is easy to trim a clip manually, and my original recording stays unchanged.”
                       </blockquote>
@@ -241,21 +253,25 @@
                   </div>
                 </article>
                 <article id="export-delivery" class="finding" aria-labelledby="export-delivery-title">
-                  <h3 id="export-delivery-title">Make delivery requirements visible</h3>
-                  <p class="split">5 reports of friction · 1 positive</p>
+                  <h3 id="export-delivery-title">Find where the export fails</h3>
+                  <p class="split">6 of 37 records · 5 complaints · 1 positive experience</p>
+                  <p class="breakdown">
+                    Of the 5 complaints (2 VidLash, 3 VEED), 3 describe failed or stalled exports. One creator
+                    couldn’t find the file and another needed a paid upgrade.
+                  </p>
                   <div class="account">
                     <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Evidence <span>· App review</span></h4>
+                      <h4>Reported problem <span>VEED · App review</span></h4>
                       <blockquote>
                         “I could not export my first video without a paid upgrade. The plan was unclear.”
                       </blockquote>
                     </div>
                   </div>
                   <div class="account">
-                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
                     <div>
-                      <h4>Counterpoint <span>· Social post</span></h4>
+                      <h4>Positive experience <span>VEED · Social post</span></h4>
                       <blockquote>
                         “I saved the finished video quickly and the download worked perfectly.”
                       </blockquote>
@@ -264,10 +280,11 @@
                   <div class="experiment">
                     <svg aria-hidden="true"><use href="#target" /></svg>
                     <div>
-                      <h4>Suggested test</h4>
+                      <h4>What to check first</h4>
                       <p>
-                        Show format and plan limits before editing. Compare the share of started projects that
-                        end with a file the creator can open outside the app.
+                        The cause is unverified. Reproduce a failed export on the same device. Check whether
+                        the video finishes processing, downloads and opens outside the app. Identify the
+                        failing step before changing the editor.
                       </p>
                     </div>
                   </div>
@@ -277,6 +294,9 @@
           </div>
           <p class="fine">
             Three of six findings shown. Records can match multiple themes. All quotes are fictional.
+            <a href="https://github.com/mechguy13245/siftwake-app/blob/main/lib/server/example.ts"
+              >Read the sample records on GitHub</a
+            >
             <a href="/guides/competitor-app-review-analysis#worked-example"
               >See how we checked correction costs</a
             >
@@ -349,7 +369,8 @@
             <summary>How does Siftwake use AI?</summary>
             <p>
               A model on the studio server groups related feedback into themes. You can check each finding
-              against the original records, read counterpoints and decide which experiment to approve.
+              against the original records, compare problems with positive experiences and decide what to
+              test.
             </p>
           </details>
           <details>
