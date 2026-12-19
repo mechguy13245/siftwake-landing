@@ -88,13 +88,15 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await item.locator('summary').click()
       await expect(item.locator('p')).toBeHidden()
     }
-    await expect(page.locator('.studio-entry')).toContainText('Invite only')
-    await page.getByRole('link', { name: 'Need a key?' }).click()
+    await expect(page.locator('.studio-entry')).toContainText('New here?')
+    await expect(page.locator('.studio-entry').getByRole('link', { name: 'Create account' }))
+      .toHaveAttribute('href', 'https://siftwake-app.vercel.app/signup')
+    await page.locator('#access-info').scrollIntoViewIfNeeded()
     await expect(page.locator('#access-info')).toBeInViewport()
     await expect(page.getByRole('link', { name: 'Studio sign in' })).toHaveCount(2)
     for (const link of await page.getByRole('link', { name: 'Studio sign in' }).all()) {
       await expect(link).toHaveAttribute('href', 'https://siftwake-app.vercel.app/')
-      await expect(link).toHaveAccessibleDescription(/invite only.*Ask your studio owner for an access key/)
+      await expect(link).toHaveAccessibleDescription(/Sign in with your Google account.*private workspace/)
     }
     expect(
       await page
