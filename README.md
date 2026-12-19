@@ -21,3 +21,9 @@ The tests intercept requests inside the browser and serve local assets with the 
 ## Identity
 
 Read [the brand guide](BRAND.md). Keep the files in `public/brand/` identical in both repositories. The three self-hosted fonts and their licenses live in `public/fonts/`. Run `node scripts/social.mjs` to regenerate the share card, then copy `public/share.png` into the app's public directory.
+
+## Public research pages
+
+The [review analysis guide](https://siftwake.vercel.app/guides/competitor-app-review-analysis) and the homepage are the two canonical pages. Vercel serves extensionless HTML. Update the canonical and social URLs, structured data, robots sitemap reference and sitemap together if the domain changes. Only public URLs belong in the sitemap. The separate studio remains private.
+
+All three findings, quotes and experiments are present in HTML. Their fragment links work without scripts. When updating the fictional brief, verify the split of reports, praise, neutral accounts, releases and events against the app fixtures and tests. Do not use real workspace material in public examples.

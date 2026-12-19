@@ -1,12 +1,20 @@
 // A cross-site fragment can arrive before fonts and layout are ready.
 // Restore a missed initial jump without moving a reader on back/forward navigation.
 window.addEventListener('pageshow', async (event) => {
-  const target = document.querySelector('section:target')
+  const target = document.getElementById(location.hash.slice(1))
   if (!target || event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward')
     return
   await document.fonts.ready
   requestAnimationFrame(() => {
-    if (window.scrollY === 0 && target.matches(':target')) target.scrollIntoView({ behavior: 'instant' })
+    if (location.hash !== '#' + target.id) return
+    // Firefox may position a fragment before the other findings collapse.
+    const top = target.getBoundingClientRect().top
+    if (
+      (target.matches('.finding') && (top < 0 || top > innerHeight - 80)) ||
+      (target.matches('section') && window.scrollY === 0)
+    ) {
+      target.scrollIntoView({ behavior: 'instant' })
+    }
   })
 })
 
@@ -36,34 +44,37 @@ document.addEventListener('keydown', (event) => {
 })
 matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false))
 
-const ids = ['finding-title', 'report-type', 'report', 'counter-type', 'counter', 'test']
-const fields = ids.map((id) => document.getElementById(id))
-const findings = {
-  cost: fields.map((field) => field.textContent),
-  edit: [
-    'Keep unrelated work intact during edits',
-    '· Social post',
-    '“I only wanted to trim a single clip but it changed my whole story.”',
-    '· App review',
-    '“It is easy to trim a clip manually, and my original recording stays unchanged.”',
-    'Preview the affected clip before applying an edit. Track how often people complete a revision without undoing it.',
-  ],
-  export: [
-    'Make delivery requirements visible',
-    '· App review',
-    '“I could not export my first video without a paid upgrade. The plan was unclear.”',
-    '· Social post',
-    '“I saved the finished video quickly and the download worked perfectly.”',
-    'Show which export formats are included before editing begins. Check whether more people finish their first download.',
-  ],
-}
-const buttons = document.querySelectorAll('[data-theme]')
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const values = findings[button.dataset.theme]
-    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
-    fields.forEach((field, index) => {
-      field.textContent = values[index]
-    })
+// Each finding lives in the initial HTML. Links keep working without scripting.
+const themes = [...document.querySelectorAll('.themes a')]
+const panels = themes.map((link) => document.getElementById(link.hash.slice(1)))
+function showFinding() {
+  const selected = Math.max(
+    0,
+    themes.findIndex((link) => link.hash === location.hash),
+  )
+  panels.forEach((panel, i) => {
+    panel.hidden = i !== selected
+    if (i === selected) themes[i].setAttribute('aria-current', 'true')
+    else themes[i].removeAttribute('aria-current')
   })
 }
+for (const link of themes) {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    // Change the address without jumping past the theme picker.
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+    showFinding()
+  })
+}
+window.addEventListener('hashchange', () => {
+  // A same-page fragment can point at a panel that was hidden when the
+  // browser first tried to scroll to it. Reveal the panel before measuring.
+  showFinding()
+  const selected = panels.find((panel) => '#' + panel.id === location.hash)
+  if (!selected) return
+  const heading = selected.querySelector('h3').getBoundingClientRect()
+  if (heading.top < 0 || heading.bottom > innerHeight) selected.scrollIntoView({ behavior: 'instant' })
+})
+window.addEventListener('popstate', showFinding)
+showFinding()

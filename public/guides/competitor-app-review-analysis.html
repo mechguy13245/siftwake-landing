@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Analyze Competitor App Reviews | Siftwake</title>
+    <meta
+      name="description"
+      content="Work through 37 fictional records to separate complaints from measured behavior, check Reddit claims, and design a product test with a clear stopping rule."
+    />
+    <link rel="canonical" href="https://siftwake.vercel.app/guides/competitor-app-review-analysis" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Siftwake" />
+    <meta property="og:title" content="How to analyze competitor app reviews" />
+    <meta
+      property="og:description"
+      content="Seven complaints, two positive accounts and one decision. Follow the reasoning in a fictional video editor study."
+    />
+    <meta property="og:url" content="https://siftwake.vercel.app/guides/competitor-app-review-analysis" />
+    <meta property="og:image" content="https://siftwake.vercel.app/share.png" />
+    <meta
+      property="og:image:alt"
+      content="Siftwake — Know what to build next. Competitive research for app teams."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fafafe" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/brand/tokens.css" />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/guide.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to analyze competitor app reviews",
+        "mainEntityOfPage": "https://siftwake.vercel.app/guides/competitor-app-review-analysis",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Siftwake", "url": "https://siftwake.vercel.app/" },
+        "isPartOf": { "@id": "https://siftwake.vercel.app/#site" },
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar wrap">
+      <a href="/" class="logo" aria-label="Siftwake home"
+        ><img src="/brand/lockup.svg" width="162" height="32" alt="Siftwake"
+      /></a>
+      <a href="/#brief" class="button ink">Sample brief <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main">
+      <article>
+        <header class="guide-head wrap">
+          <div>
+            <p class="kicker">
+              <img src="/brand/mark.svg" width="23" height="23" alt="" /> Field guide &nbsp; / &nbsp; App
+              research
+            </p>
+            <h1>How to analyze <span>competitor app reviews</span></h1>
+            <p class="lede">
+              Pick one task. Count distinct reports for each app, look for people who had the opposite
+              experience, then check what happens in your own product. Use that evidence to choose a small
+              test.
+            </p>
+            <p class="byline">
+              By Siftwake &nbsp;·&nbsp; <time datetime="2026-12-19">19 December 2026</time>
+            </p>
+          </div>
+          <aside class="ledger" aria-labelledby="ledger-heading">
+            <p class="tag">Fictional example</p>
+            <h2 id="ledger-heading">What’s inside 13 matches?</h2>
+            <dl>
+              <div>
+                <dt>Reports of friction</dt>
+                <dd>7</dd>
+              </div>
+              <div>
+                <dt>Positive accounts</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Neutral accounts</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Release note</dt>
+                <dd>1</dd>
+              </div>
+              <div>
+                <dt>Observed event</dt>
+                <dd>1</dd>
+              </div>
+            </dl>
+            <a class="button lime" href="#worked-example"
+              >Check the reasoning <span aria-hidden="true">↓</span></a
+            >
+          </aside>
+        </header>
+        <div class="guide-body">
+          <section id="task">
+            <p class="kicker">01 &nbsp; / &nbsp; Scope</p>
+            <h2>What was the person trying to do?</h2>
+            <p>
+              “Too expensive” can mean a subscription costs too much, a charge came as a surprise, or someone
+              paid twice for a failed edit. Each calls for a different response. Begin with a decision you can
+              change this week.
+            </p>
+            <blockquote>
+              Should our video editor show the exact credit cost before a creator revises their first clip?
+            </blockquote>
+            <p>
+              Compare the same task in the same market and time window. Keep the app, store, date, version
+              when available and a source reference for each account. Include successes. If you collected only
+              low ratings, label the sample that way.
+            </p>
+            <p>
+              Count a repeated copy once per product. A single review can praise speed and criticize export.
+              Count it once under each relevant theme, with the sentiment that applies to that part. Adding
+              all themes together will overcount the sample.
+            </p>
+          </section>
+          <section id="worked-example">
+            <p class="kicker">02 &nbsp; / &nbsp; Worked example</p>
+            <h2>How many people had a problem?</h2>
+            <p>
+              We can count reports. We cannot identify unique people from these records. In the
+              <a href="/#correction-costs">fictional VidLash brief</a>, 13 of 37 records across six products
+              mention correction costs. Only seven describe friction. Four are about VidLash and three are
+              about other products.
+            </p>
+            <p>
+              Two people describe clear balances, two accounts are neutral, one record is a release note and
+              one is a measured event. Those six records matter. The positive accounts suggest showing the
+              balance may help. They also give us a reason to check whether the existing design already works.
+            </p>
+            <aside class="guide-note">
+              <h3>Keep the two counts separate</h3>
+              <p>
+                <strong>7 of 13 records</strong> describe friction with correction costs. This describes the
+                selected material.
+              </p>
+              <p>
+                <strong>7 of 19 creators</strong> stopped a revision after seeing the cost. This is a separate
+                observation stored in a single event record. It cannot tell us why they stopped.
+              </p>
+            </aside>
+            <p>
+              The same editor also has <a href="/#creative-control">five reports of unwanted edits</a> and
+              <a href="/#export-delivery">five about delivery</a>. Start with the cost preview because it
+              connects to an observed stopping point. If interviews show creators abandoned broken edits,
+              revisit creative control.
+            </p>
+          </section>
+          <section id="reddit">
+            <p class="kicker">03 &nbsp; / &nbsp; Cross-check</p>
+            <h2>What can Reddit add?</h2>
+            <p>
+              Look for the last time someone tried the task. A post describing a paid retry, a switch to
+              manual editing and a finished clip gives you a sequence to investigate. An upvote cannot tell
+              you whether another person tried the task or would switch products.
+            </p>
+            <p>
+              Trace replies to their original thread. Check for reposts, promotion and old app versions. Keep
+              a record of conflicting experiences. A useful interview prompt is
+              <strong>“Show me what you did the last time the editor asked for more credits.”</strong> Ask
+              what happened next, even if they finished without trouble.
+            </p>
+            <p>
+              Use sources you have permission to analyze. Reddit requires
+              <a
+                href="https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data"
+                >approval for commercial API use</a
+              >. Siftwake’s connector searches approved post titles and bodies. This example uses entirely
+              invented material.
+            </p>
+          </section>
+          <section id="test-plan">
+            <p class="kicker">04 &nbsp; / &nbsp; Decision</p>
+            <h2>When is a test worth running?</h2>
+            <p>
+              In Siftwake, a suggested test needs at least two distinct reports of friction with your product
+              and one with a competitor in your focus market. Friction must outweigh praise, and the evidence
+              must fit a supported test. These are screening rules. A small or biased sample still needs human
+              judgment.
+            </p>
+            <p>
+              For this example, show one group the current editor. Show another the exact cost and remaining
+              balance before they confirm the edit. Keep the charge identical. Assign groups randomly before
+              the preview appears and decide the minimum useful improvement, sample size and test duration in
+              advance.
+            </p>
+            <blockquote>
+              For each group, divide creators who finish their first revision within 24 hours by everyone who
+              started one in that group.
+            </blockquote>
+            <p>
+              Stop if the preview causes unexpected charges. Check for unchanged output and higher cost per
+              successful revision. If the result is inconclusive, record the uncertainty and ask creators to
+              walk through the last edit. Keep the existing editor until there is a reason to change it.
+            </p>
+          </section>
+          <section id="reproduce">
+            <p class="kicker">05 &nbsp; / &nbsp; Reproduce the brief</p>
+            <h2>Where did these numbers come from?</h2>
+            <p>
+              The sample contains 18 app reviews, seven interviews, five social posts, three surveys, two
+              support notes, one release and one event. The
+              <a href="https://github.com/mechguy13245/siftwake-app/blob/main/lib/server/example.ts"
+                >fictional records</a
+              >
+              and
+              <a href="https://github.com/mechguy13245/siftwake-app/blob/main/lib/analysis.ts"
+                >ranking rules</a
+              >
+              are public. No quoted account describes an actual customer or a verified issue with a named
+              product.
+            </p>
+            <p>
+              For your own study, choose a market and add comparison apps to Watchlist. Check the permitted
+              uses in Sources before importing an
+              <a href="https://github.com/mechguy13245/siftwake-app/blob/main/docs/sources.md#import-a-file"
+                >authorized CSV</a
+              >. Include a country only when you know it. Feedback with an unknown market stays visible as
+              context.
+            </p>
+          </section>
+        </div>
+      </article>
+      <section class="outro">
+        <div class="wrap">
+          <h2>Read both sides.</h2>
+          <a class="button lime" href="/#correction-costs"
+            >Open the sample brief <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="/" class="logo" aria-label="Siftwake home"
+        ><img src="/brand/lockup.svg" width="142" height="28" alt="Siftwake" /></a
+      ><a href="/#sources">Data sources</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

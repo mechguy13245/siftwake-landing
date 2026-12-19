@@ -3,13 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Siftwake — Competitive research for app teams</title>
+    <title>Competitor App Review Analysis for Product Teams | Siftwake</title>
     <meta
       name="description"
-      content="Compare the feedback behind competing apps. Read the original evidence, choose an experiment and follow up after release. Explore an interactive Siftwake sample brief."
+      content="Siftwake helps app teams compare competitor reviews with their own feedback, inspect conflicting evidence and choose one product test. Try a fictional brief."
     />
     <meta name="theme-color" content="#fafafe" />
-    <meta property="og:title" content="Siftwake — Know what to build next." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Siftwake" />
+    <meta
+      property="og:image:alt"
+      content="Siftwake — Know what to build next. Competitive research for app teams."
+    />
+    <meta property="og:title" content="Competitor app review analysis | Siftwake" />
     <meta
       property="og:description"
       content="Explore a sample decision brief built from 37 fictional records across six apps."
@@ -25,6 +31,28 @@
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/brand/tokens.css" />
     <link rel="stylesheet" href="/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://siftwake.vercel.app/#site",
+            "url": "https://siftwake.vercel.app/",
+            "name": "Siftwake",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Siftwake",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://siftwake.vercel.app/",
+            "description": "Siftwake helps app teams compare competitor reviews with their own feedback, inspect conflicting evidence and choose one product test. Try a fictional brief."
+          }
+        ]
+      }
+    </script>
     <script defer src="/site.js"></script>
   </head>
   <body id="top">
@@ -58,7 +86,7 @@
         <a href="#faq">FAQ</a>
       </nav>
       <a class="button ink" href="https://siftwake-app.vercel.app/"
-        >Open studio <svg aria-hidden="true"><use href="#up" /></svg
+        >Studio sign in <svg aria-hidden="true"><use href="#up" /></svg
       ></a>
       <button
         type="button"
@@ -74,19 +102,19 @@
       <section class="hero wrap" aria-labelledby="headline">
         <div class="pitch">
           <p class="kicker">
-            <svg aria-hidden="true"><use href="#wave" /></svg> Competitive research for app teams
+            <svg aria-hidden="true"><use href="#wave" /></svg> App review analysis for product teams
           </p>
           <h1 id="headline">Know what to<br /><span>build next.</span></h1>
           <p class="lede">
-            Compare reviews across competing apps, see where people get stuck, and turn the evidence into a
-            product test.
+            Compare competitor app reviews with your own feedback. See where people get stuck, read both sides
+            and pick one thing to test.
           </p>
           <div class="actions">
             <a class="button primary" href="#brief"
               >Try a sample brief <svg aria-hidden="true"><use href="#down" /></svg
             ></a>
-            <a class="textlink" href="#sources"
-              >See data sources <svg aria-hidden="true"><use href="#next" /></svg
+            <a class="textlink" href="/guides/competitor-app-review-analysis"
+              >Read the guide <svg aria-hidden="true"><use href="#next" /></svg
             ></a>
           </div>
         </div>
@@ -119,8 +147,8 @@
               <h2>Follow a finding.</h2>
             </div>
             <p>
-              Pick a theme from this fictional video editing study. Read both sides before choosing what to
-              test.
+              Explore a fictional video editing study. Pick a theme to see what people struggled with and who
+              had a different experience.
             </p>
           </div>
           <div class="workspace">
@@ -130,54 +158,123 @@
             </div>
             <div class="workbody">
               <div class="themes" role="group" aria-label="Select a finding">
-                <button type="button" aria-pressed="true" data-theme="cost">
-                  <span>Correction costs<small>13 records</small></span
-                  ><svg aria-hidden="true"><use href="#next" /></svg>
-                </button>
-                <button type="button" aria-pressed="false" data-theme="edit">
-                  <span>Creative control<small>8 records</small></span
-                  ><svg aria-hidden="true"><use href="#next" /></svg>
-                </button>
-                <button type="button" aria-pressed="false" data-theme="export">
-                  <span>Export &amp; delivery<small>6 records</small></span
-                  ><svg aria-hidden="true"><use href="#next" /></svg>
-                </button>
+                <a href="#correction-costs"
+                  ><span>Correction costs<small>13 records</small></span
+                  ><svg aria-hidden="true"><use href="#next" /></svg
+                ></a>
+                <a href="#creative-control"
+                  ><span>Creative control<small>8 records</small></span
+                  ><svg aria-hidden="true"><use href="#next" /></svg
+                ></a>
+                <a href="#export-delivery"
+                  ><span>Export &amp; delivery<small>6 records</small></span
+                  ><svg aria-hidden="true"><use href="#next" /></svg
+                ></a>
               </div>
-              <article id="finding" aria-live="polite" aria-atomic="true">
-                <h3 id="finding-title">Show the cost before a correction</h3>
-                <div class="account">
-                  <svg aria-hidden="true"><use href="#quote" /></svg>
-                  <div>
-                    <h4>Evidence <span id="report-type">· Interview</span></h4>
-                    <blockquote id="report">
-                      “I want to fix the narration but I am afraid I will spend all my credits on retries.”
-                    </blockquote>
+              <div class="findings" aria-live="polite">
+                <article id="correction-costs" class="finding" aria-labelledby="correction-costs-title">
+                  <h3 id="correction-costs-title">Show the cost before a correction</h3>
+                  <p class="split">7 reports of friction · 2 positive · 4 other records</p>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
+                    <div>
+                      <h4>Evidence <span>· Interview</span></h4>
+                      <blockquote>
+                        “I want to fix the narration but I am afraid I will spend all my credits on retries.”
+                      </blockquote>
+                    </div>
                   </div>
-                </div>
-                <div class="account">
-                  <svg aria-hidden="true"><use href="#scale" /></svg>
-                  <div>
-                    <h4>Counterpoint <span id="counter-type">· App review</span></h4>
-                    <blockquote id="counter">
-                      “A clear credit balance made it easy to plan my next generation.”
-                    </blockquote>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <div>
+                      <h4>Counterpoint <span>· App review</span></h4>
+                      <blockquote>
+                        “A clear credit balance made it easy to plan my next generation.”
+                      </blockquote>
+                    </div>
                   </div>
-                </div>
-                <div class="experiment">
-                  <svg aria-hidden="true"><use href="#target" /></svg>
-                  <div>
-                    <h4>Suggested test</h4>
-                    <p id="test">
-                      Show the exact credit cost and remaining balance before each edit. Measure how many
-                      people finish their first revision within 24 hours.
-                    </p>
+                  <div class="experiment">
+                    <svg aria-hidden="true"><use href="#target" /></svg>
+                    <div>
+                      <h4>Suggested test</h4>
+                      <p>
+                        In this fictional study, 7 of 19 creators stopped a revision after seeing the cost.
+                        Keep the price the same and preview the charge and balance before editing. Compare the
+                        share of starters who finish within 24 hours.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+                <article id="creative-control" class="finding" aria-labelledby="creative-control-title">
+                  <h3 id="creative-control-title">Keep unrelated work intact during edits</h3>
+                  <p class="split">5 reports of friction · 3 positive</p>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
+                    <div>
+                      <h4>Evidence <span>· Social post</span></h4>
+                      <blockquote>
+                        “I only wanted to trim a single clip but it changed my whole story.”
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <div>
+                      <h4>Counterpoint <span>· App review</span></h4>
+                      <blockquote>
+                        “It is easy to trim a clip manually, and my original recording stays unchanged.”
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div class="experiment">
+                    <svg aria-hidden="true"><use href="#target" /></svg>
+                    <div>
+                      <h4>Suggested test</h4>
+                      <p>
+                        Ask people to change one clip. Compare the current editor with a preview and undo
+                        option. Count how many people finish without redoing other work.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article id="export-delivery" class="finding" aria-labelledby="export-delivery-title">
+                  <h3 id="export-delivery-title">Make delivery requirements visible</h3>
+                  <p class="split">5 reports of friction · 1 positive</p>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#quote" /></svg>
+                    <div>
+                      <h4>Evidence <span>· App review</span></h4>
+                      <blockquote>
+                        “I could not export my first video without a paid upgrade. The plan was unclear.”
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div class="account">
+                    <svg aria-hidden="true"><use href="#scale" /></svg>
+                    <div>
+                      <h4>Counterpoint <span>· Social post</span></h4>
+                      <blockquote>
+                        “I saved the finished video quickly and the download worked perfectly.”
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div class="experiment">
+                    <svg aria-hidden="true"><use href="#target" /></svg>
+                    <div>
+                      <h4>Suggested test</h4>
+                      <p>
+                        Show format and plan limits before editing. Compare the share of started projects that
+                        end with a file the creator can open outside the app.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
           <p class="fine">
-            Three of six findings shown. A record can belong to more than one theme. All quotes are fictional.
+            Three of six findings shown. Records can match multiple themes. All quotes are fictional.
+            <a href="/guides/competitor-app-review-analysis#worked-example">Check the counts and test plan</a>
           </p>
         </div>
       </section>
@@ -188,8 +285,11 @@
           </p>
           <h2>Bring your <br />own evidence.</h2>
           <p>
-            Start with a CSV. Add approved feeds when you have permission to collect, retain and analyze the
-            data.
+            Start with your own notes. For a comparison, add competitors to Watchlist and check the policy in
+            Sources before importing a CSV.
+            <a href="https://github.com/mechguy13245/siftwake-app/blob/main/docs/sources.md#import-a-file"
+              >See the CSV format</a
+            >
           </p>
         </div>
         <div class="source-list">
@@ -218,8 +318,8 @@
             <div>
               <h3>Reddit discussions</h3>
               <p>
-                Search post titles and bodies with approved commercial API access. Read the accounts behind a
-                pattern.
+                With commercial approval from Reddit, search post titles and bodies for descriptions of the
+                task. Verify the problem with your own users.
               </p>
             </div>
           </article>
@@ -274,9 +374,16 @@
       </section>
       <section class="outro">
         <div class="wrap">
-          <h2>What will you test next?</h2>
+          <div>
+            <h2>What will you test next?</h2>
+            <p>
+              Studio access requires a workspace key.
+              <a href="https://github.com/mechguy13245/siftwake-app#readme">Run it locally</a> or
+              <a href="#brief">try the sample</a>.
+            </p>
+          </div>
           <a class="button lime" href="https://siftwake-app.vercel.app/"
-            >Open studio <svg aria-hidden="true"><use href="#up" /></svg
+            >Studio sign in <svg aria-hidden="true"><use href="#up" /></svg
           ></a>
         </div>
       </section>
