@@ -60,6 +60,10 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await expect(page.locator('[aria-current=true]')).toHaveCount(1)
       await expect(page.locator('.finding:visible h3')).toContainText(copy)
       await expect(page.locator('.finding:visible blockquote').first()).toContainText(quote)
+      await expect(page.getByRole('link', { name: 'See how we checked correction costs' })).toHaveAttribute(
+        'href',
+        guide + '#worked-example',
+      )
       expect(new URL(page.url()).hash).toEqual(await theme.getAttribute('href'))
       await fits()
     }
@@ -70,9 +74,14 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await item.locator('summary').click()
       await expect(item.locator('p')).toBeHidden()
     }
+    await expect(page.locator('.studio-entry')).toContainText('Invite only')
+    await page.getByRole('link', { name: 'Need a key?' }).click()
+    await expect(page.locator('#access-info')).toBeInViewport()
     await expect(page.getByRole('link', { name: 'Studio sign in' })).toHaveCount(2)
-    for (const link of await page.getByRole('link', { name: 'Studio sign in' }).all())
+    for (const link of await page.getByRole('link', { name: 'Studio sign in' }).all()) {
       await expect(link).toHaveAttribute('href', 'https://siftwake-app.vercel.app/')
+      await expect(link).toHaveAccessibleDescription(/invite only.*Ask your studio owner for an access key/)
+    }
     expect(
       await page
         .locator('a[href^="#"]')
@@ -163,7 +172,7 @@ test('public metadata, canonical sitemap and machine-readable names agree', asyn
 for (const width of [320, 390, 768, 1280]) {
   test('guide and worked example at ' + width, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 850 })
-    await page.getByRole('link', { name: 'Check the counts and test plan' }).click()
+    await page.getByRole('link', { name: 'See how we checked correction costs' }).click()
     await expect(page.locator('#worked-example h2')).toBeInViewport()
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
@@ -193,7 +202,7 @@ test.describe('progressive enhancement', () => {
     await expect(page.locator('blockquote:visible')).toHaveCount(6)
     await page.getByRole('link', { name: /Creative control/ }).click()
     await expect(page.locator('#creative-control h3')).toBeInViewport()
-    await page.getByRole('link', { name: 'Check the counts and test plan' }).click()
+    await page.getByRole('link', { name: 'See how we checked correction costs' }).click()
     await expect(page.locator('#worked-example h2')).toBeInViewport()
   })
 })

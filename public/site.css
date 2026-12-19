@@ -175,6 +175,22 @@ footer a:hover,
 .ink svg {
   width: 17px;
 }
+.studio-entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.studio-entry span {
+  order: -1;
+  color: var(--sw-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.studio-entry span a {
+  color: var(--sw-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .toggle {
   display: none;
 }
@@ -613,6 +629,18 @@ footer svg {
   width: 16px;
 }
 @media (max-width: 1040px) {
+  .studio-entry {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .studio-entry span {
+    order: 0;
+    font-size: 12px;
+    line-height: 24px;
+  }
+  .studio-entry span a {
+    display: inline-block;
+  }
   .wrap {
     width: 91%;
   }
@@ -894,6 +922,9 @@ footer svg {
   }
 }
 @media (max-width: 365px) {
+  .studio-entry span {
+    font-size: 11px;
+  }
   .topbar .logo {
     width: 108px;
   }

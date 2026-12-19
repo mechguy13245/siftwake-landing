@@ -85,9 +85,12 @@
         <a href="#sources">Data sources</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="button ink" href="https://siftwake-app.vercel.app/"
-        >Studio sign in <svg aria-hidden="true"><use href="#up" /></svg
-      ></a>
+      <div class="studio-entry">
+        <a class="button ink" href="https://siftwake-app.vercel.app/" aria-describedby="access-info"
+          >Studio sign in <svg aria-hidden="true"><use href="#up" /></svg
+        ></a>
+        <span>Invite only · <a href="#access">Need a key?</a></span>
+      </div>
       <button
         type="button"
         class="toggle"
@@ -274,7 +277,9 @@
           </div>
           <p class="fine">
             Three of six findings shown. Records can match multiple themes. All quotes are fictional.
-            <a href="/guides/competitor-app-review-analysis#worked-example">Check the counts and test plan</a>
+            <a href="/guides/competitor-app-review-analysis#worked-example"
+              >See how we checked correction costs</a
+            >
           </p>
         </div>
       </section>
@@ -365,24 +370,24 @@
           <details>
             <summary>How do I get access?</summary>
             <p>
-              The <a href="#brief">interactive sample</a> is open to everyone. To enter a private workspace,
-              ask its owner for a studio key. You can also
-              <a href="https://github.com/mechguy13245/siftwake-app">run the open code locally</a>.
+              The hosted studio is invite only. Ask your studio owner for an access key. There’s no public
+              signup. You can explore the <a href="#brief">interactive sample</a> without a key or
+              <a href="https://github.com/mechguy13245/siftwake-app#readme">run your own studio locally</a>.
             </p>
           </details>
         </div>
       </section>
-      <section class="outro">
+      <section class="outro" id="access">
         <div class="wrap">
           <div>
             <h2>What will you test next?</h2>
+            <p id="access-info">The hosted studio is invite only. Ask your studio owner for an access key.</p>
             <p>
-              Studio access requires a workspace key.
-              <a href="https://github.com/mechguy13245/siftwake-app#readme">Run it locally</a> or
-              <a href="#brief">try the sample</a>.
+              Without an invitation, you can <a href="#brief">try the sample</a> or
+              <a href="https://github.com/mechguy13245/siftwake-app#readme">run your own studio locally</a>.
             </p>
           </div>
-          <a class="button lime" href="https://siftwake-app.vercel.app/"
+          <a class="button lime" href="https://siftwake-app.vercel.app/" aria-describedby="access-info"
             >Studio sign in <svg aria-hidden="true"><use href="#up" /></svg
           ></a>
         </div>
