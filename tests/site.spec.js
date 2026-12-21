@@ -57,11 +57,10 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       const card = page.getByRole('article', { name: name + ' plan' })
       await expect(card).toContainText(price)
       await expect(card).toContainText('USD / month')
-      await expect(card).toContainText('Checkout unavailable')
+      await expect(card.getByRole('link', { name: 'Review ' + name })).toHaveAttribute(
+        'href', 'https://siftwake-app.vercel.app/billing?plan=' + name.toLowerCase(),
+      )
     }
-    await expect(page.getByRole('link', { name: 'View plans in the app' })).toHaveAttribute(
-      'href', 'https://siftwake-app.vercel.app/pricing',
-    )
     await fits()
     for (const [button, copy, quote] of [
       ['Creative control', 'unrelated work', 'single clip'],

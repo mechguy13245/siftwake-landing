@@ -616,11 +616,10 @@ details p {
   flex: 1;
   color: var(--sw-muted);
 }
-.price-status {
-  border-top: 1px solid var(--sw-line);
-  padding-top: 18px;
-  font-size: 12px;
-  color: var(--sw-deep);
+.price-button {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 12px;
 }
 .pricing-workflow {
   display: grid;
