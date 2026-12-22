@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siftwake.vercel.app/sitemap.xml
+Sitemap: https://www.siftwake.org/sitemap.xml

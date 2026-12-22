@@ -58,7 +58,7 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await expect(card).toContainText(price)
       await expect(card).toContainText('USD / month')
       await expect(card.getByRole('link', { name: 'Get started with ' + name })).toHaveAttribute(
-        'href', 'https://siftwake-app.vercel.app/billing/start?plan=' + name.toLowerCase(),
+        'href', 'https://app.siftwake.org/billing/start?plan=' + name.toLowerCase(),
       )
     }
     await expect(page.getByRole('link', { name: /^Buy .*credits(?: now)?$/ })).toHaveCount(0)
@@ -90,12 +90,12 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     }
     await expect(page.locator('.studio-entry')).toContainText('New here?')
     await expect(page.locator('.studio-entry').getByRole('link', { name: 'Create account' }))
-      .toHaveAttribute('href', 'https://siftwake-app.vercel.app/signup')
+      .toHaveAttribute('href', 'https://app.siftwake.org/signup')
     await page.locator('#access-info').scrollIntoViewIfNeeded()
     await expect(page.locator('#access-info')).toBeInViewport()
     await expect(page.getByRole('link', { name: 'Studio sign in' })).toHaveCount(2)
     for (const link of await page.getByRole('link', { name: 'Studio sign in' }).all()) {
-      await expect(link).toHaveAttribute('href', 'https://siftwake-app.vercel.app/')
+      await expect(link).toHaveAttribute('href', 'https://app.siftwake.org/')
       await expect(link).toHaveAccessibleDescription(/Sign in with your Google account.*private workspace/)
     }
     expect(
@@ -117,7 +117,7 @@ test('public studio links and the shared mark resolve without private data', asy
   await expect(page.locator('link[rel=icon]')).toHaveAttribute('href', '/brand/favicon.svg')
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://siftwake.vercel.app/share.png',
+    'https://www.siftwake.org/share.png',
   )
   await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(5)
   await expect(page.getByRole('link', { name: 'Read the sample records on GitHub' })).toHaveAttribute(
@@ -202,7 +202,7 @@ test('direct links, reload and browser history keep the selected finding', async
   await expect(page.locator('#correction-costs')).toBeVisible()
 })
 test('public metadata, canonical sitemap and machine-readable names agree', async ({ page }) => {
-  const origin = 'https://siftwake.vercel.app'
+  const origin = 'https://www.siftwake.org'
   const xml = readFileSync('public/sitemap.xml', 'utf8')
   expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: ' + origin + '/sitemap.xml')
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
