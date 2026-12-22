@@ -57,8 +57,16 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       const card = page.getByRole('article', { name: name + ' plan' })
       await expect(card).toContainText(price)
       await expect(card).toContainText('USD / month')
-      await expect(card.getByRole('link', { name: 'Review ' + name })).toHaveAttribute(
-        'href', 'https://siftwake-app.vercel.app/billing?plan=' + name.toLowerCase(),
+      await expect(card.getByRole('link', { name: 'Checkout ' + name })).toHaveAttribute(
+        'href', 'https://siftwake-app.vercel.app/billing/start?plan=' + name.toLowerCase(),
+      )
+    }
+    for (const [credits, price] of [[100, '$9.99'], [500, '$49.99'], [1000, '$99.99']]) {
+      const name = credits.toLocaleString('en-US') + ' credits'
+      const card = page.getByRole('article', { name })
+      await expect(card).toContainText(price)
+      await expect(card.getByRole('link', { name: 'Buy ' + name })).toHaveAttribute(
+        'href', 'https://siftwake-app.vercel.app/billing/start?plan=credit-' + credits,
       )
     }
     await fits()
@@ -258,7 +266,7 @@ test.describe('progressive enhancement', () => {
     await page.setViewportSize({ width: 375, height: 800 })
     await expect(page.locator('article.finding:visible')).toHaveCount(3)
     await expect(page.locator('blockquote:visible')).toHaveCount(6)
-    await expect(page.locator('#pricing .price-card:visible')).toHaveCount(3)
+    await expect(page.locator('#pricing .price-card:visible')).toHaveCount(6)
     await page.getByRole('link', { name: /Creative control/ }).click()
     await expect(page.locator('#creative-control h3')).toBeInViewport()
     await page.getByRole('link', { name: 'See how we checked correction costs' }).click()
