@@ -206,9 +206,11 @@ test('public metadata, canonical sitemap and machine-readable names agree', asyn
   const xml = readFileSync('public/sitemap.xml', 'utf8')
   expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: ' + origin + '/sitemap.xml')
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
-  expect(urls).toEqual([origin + '/', origin + guide])
+  const requestsGuide = '/guides/feature-request-prioritization'
+  expect(urls).toEqual([origin + '/', origin + guide, origin + requestsGuide])
   for (const [i, url] of urls.entries()) {
-    if (i) await page.getByRole('link', { name: 'Read the guide' }).click()
+    if (i === 1) await page.getByRole('link', { name: 'Read the guide' }).click()
+    if (i === 2) await page.getByRole('link', { name: 'feature request prioritization guide', exact: true }).click()
     expect(new URL(page.url()).pathname).toBe(new URL(url).pathname)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url)
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url)

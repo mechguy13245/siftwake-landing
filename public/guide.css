@@ -134,3 +134,14 @@
     max-width: 620px;
   }
 }
+
+.guide-table { overflow-x: auto; margin: 1.5rem 0; }
+.guide-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.guide-table table { min-width: 28rem; width: 100%; border-collapse: collapse; }
+.guide-table caption { font-weight: 650; text-align: left; padding-bottom: .75rem; }
+.guide-table th, .guide-table td {
+  padding: .75rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
