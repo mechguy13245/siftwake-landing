@@ -90,7 +90,7 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     }
     await expect(page.locator('.studio-entry')).toContainText('New here?')
     await expect(page.locator('.studio-entry').getByRole('link', { name: 'Create account' }))
-      .toHaveAttribute('href', 'https://app.siftwake.org/signup')
+      .toHaveAttribute('href', 'https://app.siftwake.org/?entry=signup')
     await page.locator('#access-info').scrollIntoViewIfNeeded()
     await expect(page.locator('#access-info')).toBeInViewport()
     await expect(page.getByRole('link', { name: 'Studio sign in' })).toHaveCount(2)
