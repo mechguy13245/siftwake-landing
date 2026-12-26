@@ -592,12 +592,6 @@ details p {
   font: 650 28px/1.2 var(--sw-display);
   letter-spacing: -.035em;
 }
-.price-label {
-  font: 500 10px/1.6 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--sw-muted);
-}
 .price {
   display: flex;
   align-items: baseline;
@@ -613,7 +607,6 @@ details p {
   color: var(--sw-muted);
 }
 .price-audience {
-  flex: 1;
   color: var(--sw-muted);
 }
 .price-button {
@@ -1186,4 +1179,74 @@ footer.wrap {
   .review-resources {
     grid-template-columns: 1fr;
   }
+}
+
+.pricing .section-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.pricing .section-head .kicker { justify-content: center; }
+.price-card { gap: 14px; }
+.price-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.price-card-featured {
+  border-color: var(--sw-indigo);
+  background: radial-gradient(ellipse at 90% 0%, var(--sw-mist), transparent 65%), white;
+  box-shadow: 0 0 0 1px var(--sw-indigo);
+}
+.price-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sw-mist);
+  color: var(--sw-indigo);
+  font-size: 11px;
+  font-weight: 650;
+}
+.price-features {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--sw-line);
+  color: var(--sw-muted);
+  font-size: 14px;
+  list-style: none;
+}
+.price-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.price-features li::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 5px;
+  border: solid var(--sw-indigo);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.price-card .price-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  border: 1px solid var(--sw-line);
+  background: white;
+  color: var(--sw-indigo);
+}
+.price-card-featured .price-button {
+  border-color: var(--sw-indigo);
+  background: var(--sw-indigo);
+  color: white;
+}
+.price-card .price-button:hover { border-color: var(--sw-indigo); }
+.price-card .price-button:focus-visible {
+  outline: 2px solid var(--sw-indigo);
+  outline-offset: 3px;
 }
