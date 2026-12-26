@@ -37,7 +37,7 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await page.locator('img').evaluateAll((images) => images.every((image) => image.naturalWidth > 0)),
     ).toBe(true)
     if (process.env.CAPTURE_BRAND) await page.screenshot({ path: info.outputPath('home.png') })
-    const nav = page.getByRole('navigation')
+    const nav = page.getByRole('navigation', { name: 'Main' })
     if (width < 761) {
       await page.getByRole('button', { name: 'Open navigation' }).click()
       await expect(nav).toBeVisible()
