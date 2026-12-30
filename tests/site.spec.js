@@ -53,12 +53,17 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
     await nav.getByRole('link', { name: 'Pricing' }).click()
     await expect(page).toHaveURL(/#pricing$/)
     await expect(page.getByRole('heading', { name: 'A plan for your next chapter.' })).toBeInViewport()
-    for (const [name, price] of [['Starter', '$99'], ['Business', '$499'], ['Enterprise', '$999']]) {
+    for (const [name, price] of [
+      ['Starter', '$99'],
+      ['Business', '$499'],
+      ['Enterprise', '$999'],
+    ]) {
       const card = page.getByRole('article', { name: name + ' plan' })
       await expect(card).toContainText(price)
       await expect(card).toContainText('USD / month')
       await expect(card.getByRole('link', { name: 'Get started with ' + name })).toHaveAttribute(
-        'href', 'https://app.siftwake.org/billing/start?plan=' + name.toLowerCase(),
+        'href',
+        'https://app.siftwake.org/billing/start?plan=' + name.toLowerCase(),
       )
     }
     await expect(page.getByRole('link', { name: /^Buy .*credits(?: now)?$/ })).toHaveCount(0)
@@ -89,8 +94,10 @@ for (const width of [320, 390, 768, 912, 1280, 1440]) {
       await expect(item.locator('p')).toBeHidden()
     }
     await expect(page.locator('.studio-entry')).toContainText('New here?')
-    await expect(page.locator('.studio-entry').getByRole('link', { name: 'Create account' }))
-      .toHaveAttribute('href', 'https://app.siftwake.org/?entry=signup')
+    await expect(page.locator('.studio-entry').getByRole('link', { name: 'Create account' })).toHaveAttribute(
+      'href',
+      'https://app.siftwake.org/?entry=signup',
+    )
     await page.locator('#access-info').scrollIntoViewIfNeeded()
     await expect(page.locator('#access-info')).toBeInViewport()
     await expect(page.getByRole('link', { name: 'Studio sign in' })).toHaveCount(2)
@@ -210,7 +217,8 @@ test('public metadata, canonical sitemap and machine-readable names agree', asyn
   expect(urls).toEqual([origin + '/', origin + guide, origin + requestsGuide])
   for (const [i, url] of urls.entries()) {
     if (i === 1) await page.getByRole('link', { name: 'Read the guide' }).click()
-    if (i === 2) await page.getByRole('link', { name: 'feature request prioritization guide', exact: true }).click()
+    if (i === 2)
+      await page.getByRole('link', { name: 'feature request prioritization guide', exact: true }).click()
     expect(new URL(page.url()).pathname).toBe(new URL(url).pathname)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url)
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url)
@@ -267,4 +275,34 @@ test.describe('progressive enhancement', () => {
     await page.getByRole('link', { name: 'See how we checked correction costs' }).click()
     await expect(page.locator('#worked-example h2')).toBeInViewport()
   })
+})
+
+test('browser analytics keeps current credit offers and payment providers', async ({ page }) => {
+  const posted = []
+  await page.route('https://us.i.posthog.com/**', async (route) => {
+    posted.push(JSON.parse(route.request().postData()).properties)
+    await route.fulfill({ status: 200, body: '' })
+  })
+  await page.evaluate(() => {
+    const script = document.createElement('script')
+    script.src = '/helion-analytics.js'
+    Object.assign(script.dataset, { product: 'siftwake', surface: 'landing', projectToken: 'phc_fixture' })
+    return new Promise((resolve, reject) => {
+      script.onload = () => resolve()
+      script.onerror = reject
+      document.head.append(script)
+    })
+  })
+  await page.evaluate(() => {
+    window.helionAnalytics('checkout opened', { offer: 'credit-50000-2999', gateway: 'kelviq' })
+    window.helionAnalytics('checkout opened', { offer: 'credit-100000-4998', gateway: 'whop' })
+  })
+  await expect
+    .poll(() => posted)
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ offer: 'credit-50000-2999', purchase_type: 'credits', gateway: 'kelviq' }),
+        expect.objectContaining({ offer: 'credit-100000-4998', purchase_type: 'credits', gateway: 'whop' }),
+      ]),
+    )
 })
