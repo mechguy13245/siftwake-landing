@@ -294,15 +294,15 @@ test('browser analytics keeps current credit offers and payment providers', asyn
     })
   })
   await page.evaluate(() => {
-    window.helionAnalytics('checkout opened', { offer: 'credit-50000-2999', gateway: 'kelviq' })
-    window.helionAnalytics('checkout opened', { offer: 'credit-100000-4998', gateway: 'whop' })
+    window.helionAnalytics('checkout opened', { offer: 'credit-50000-1999', gateway: 'kelviq' })
+    window.helionAnalytics('checkout opened', { offer: 'credit-100000-2999', gateway: 'whop' })
   })
   await expect
     .poll(() => posted)
     .toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ offer: 'credit-50000-2999', purchase_type: 'credits', gateway: 'kelviq' }),
-        expect.objectContaining({ offer: 'credit-100000-4998', purchase_type: 'credits', gateway: 'whop' }),
+        expect.objectContaining({ offer: 'credit-50000-1999', purchase_type: 'credits', gateway: 'kelviq' }),
+        expect.objectContaining({ offer: 'credit-100000-2999', purchase_type: 'credits', gateway: 'whop' }),
       ]),
     )
 })
